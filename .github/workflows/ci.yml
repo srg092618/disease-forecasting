@@ -7,6 +7,10 @@ on:
     - cron: "0 6 * * 1"   # 06:00 UTC every Monday
   workflow_dispatch:
 
+# The jobs only read the repository and upload a build artifact.
+permissions:
+  contents: read
+
 jobs:
   test:
     runs-on: ubuntu-latest

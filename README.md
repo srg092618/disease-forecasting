@@ -1,5 +1,34 @@
 # disease-forecasting (`epicast`)
 
+[![ci](https://github.com/srg092618/disease-forecasting/actions/workflows/ci.yml/badge.svg)](https://github.com/srg092618/disease-forecasting/actions/workflows/ci.yml)
+![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)
+
+Probabilistic forecasting and mapping for malaria, HIV and Ebola disease in Africa, with
+rolling-origin backtesting and calibrated uncertainty intervals.
+
+**Live demo:** the interactive dashboard is embedded on my portfolio site,
+[srgportfol.io](https://srgportfol.io).
+
+## At a glance
+
+* **Problem:** public-health planners need forecasts with honest uncertainty, and a way to
+  tell whether a model actually beats a simple baseline.
+* **Approach:** one reproducible pipeline (ingest, clean, backtest, forecast, report) over
+  pinned public data, eight model families from a random walk to pooled gradient boosting
+  and outbreak renewal models, scored on history the models had not seen.
+* **Headline result:** for new HIV infections, a single gradient-boosting model pooled
+  across 147 countries cuts weighted interval score by about 40% versus the naive baseline
+  (relative error 0.58, 95% CI 0.54 to 0.63), with 94% coverage of its 95% intervals.
+* **Engineering:** 83 tests, pinned and hashed data downloads, CI on every push, and a weekly
+  scheduled rebuild of the dashboard.
+
+## Tech stack
+
+Python, pandas, NumPy, SciPy, statsmodels, scikit-learn, Shapely, pytest, GitHub Actions.
+The dashboard is a single self-contained HTML file with no server.
+
+## Overview
+
 A tested forecasting pipeline and interactive map for malaria, HIV and three Ebola-disease
 viruses in Africa. It downloads public data, cleans it into one tidy table, forecasts with
 eight model families, scores every model against history it had not seen, recalibrates the
@@ -13,20 +42,20 @@ staged course for building your own version from scratch. The two repos share no
 > disease in DR Congo is a live public-health emergency; for decisions, use WHO, Africa CDC
 > and the DRC Ministry of Health.
 
-## Quick start
+## Reproduce the results
+
+Requires Python 3.10 or later.
 
 ```bash
 git clone https://github.com/srg092618/disease-forecasting.git
 cd disease-forecasting
-python -m venv .venv
-source .venv/bin/activate            # Windows Git Bash: source .venv/Scripts/activate
 pip install -r requirements.txt
 
-pytest                               # 83 tests, about 20 seconds, no network needed
-python -m epicast run --jobs 2       # ingest -> clean -> backtest -> forecast -> report (about 3 minutes)
+pytest                               # 83 tests, no network needed
+python -m epicast run --jobs 2       # ingest -> clean -> backtest -> forecast -> report
 ```
 
-Open `outputs/dashboard.html` in a browser. It needs no server and no internet.
+The run writes the metrics, forecasts and a self-contained `outputs/dashboard.html`.
 
 | Command | What it does |
 |---|---|
@@ -183,4 +212,8 @@ data/              raw and processed data (git-ignored, re-created by the pipeli
 
 `.github/workflows/ci.yml` runs the tests on every push and pull request, and every Monday
 (or on demand) rebuilds the dashboard with `--live-outbreak` and uploads it as a build
-artifact. It has not yet run on GitHub; check the first run.
+artifact. The workflow token is read-only.
+
+## Author
+
+Steven Goncalves, data scientist. Portfolio: [srgportfol.io](https://srgportfol.io).
