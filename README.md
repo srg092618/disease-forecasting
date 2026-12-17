@@ -42,20 +42,20 @@ staged course for building your own version from scratch. The two repos share no
 > disease in DR Congo is a live public-health emergency; for decisions, use WHO, Africa CDC
 > and the DRC Ministry of Health.
 
-## Quick start
+## Reproduce the results
+
+Requires Python 3.10 or later.
 
 ```bash
 git clone https://github.com/srg092618/disease-forecasting.git
 cd disease-forecasting
-python -m venv .venv
-source .venv/bin/activate            # Windows Git Bash: source .venv/Scripts/activate
 pip install -r requirements.txt
 
-pytest                               # 83 tests, about 20 seconds, no network needed
-python -m epicast run --jobs 2       # ingest -> clean -> backtest -> forecast -> report (about 3 minutes)
+pytest                               # 83 tests, no network needed
+python -m epicast run --jobs 2       # ingest -> clean -> backtest -> forecast -> report
 ```
 
-Open `outputs/dashboard.html` in a browser. It needs no server and no internet.
+The run writes the metrics, forecasts and a self-contained `outputs/dashboard.html`.
 
 | Command | What it does |
 |---|---|
