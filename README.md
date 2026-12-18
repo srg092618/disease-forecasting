@@ -216,4 +216,4 @@ artifact. The workflow token is read-only.
 
 ## Author
 
-Steven Goncalves, data scientist. Portfolio: [srgportfol.io](https://srgportfol.io).
+Steven Gonçalves, data scientist. Portfolio: [srgportfol.io](https://srgportfol.io).
