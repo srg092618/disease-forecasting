@@ -127,6 +127,41 @@ td.wrap, th.wrap { white-space: normal; text-align: left; min-width: 230px; vert
 .detail { font-size: 13px; color: var(--ink2); }
 .detail b { color: var(--ink); }
 .detail ul { margin: 4px 0 0; padding-left: 18px; }
+
+/* map and outlook as a report: intro, three numbered sections, depth in disclosures */
+.report { max-width: 920px; }
+.r-intro { padding: 8px 0 28px; border-bottom: 1px solid var(--border); }
+.r-kicker, .r-no { font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
+.r-title { font-size: clamp(22px, 3vw, 30px); font-weight: 650; line-height: 1.15; letter-spacing: -0.015em; margin: 0 0 12px; max-width: 26ch; }
+.r-lede { font-size: 16px; color: var(--ink2); max-width: 62ch; margin: 0 0 18px; }
+.r-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 14px; }
+.r-steps a { color: var(--ink); text-decoration: none; display: inline-flex; gap: 8px; align-items: baseline; }
+.r-steps a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.r-steps span { color: var(--muted); font-variant-numeric: tabular-nums; }
+.r-sec { padding: 32px 0; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 14px; }
+.r-sec:last-child { border-bottom: 0; }
+.r-head h2 { font-size: 20px; font-weight: 650; letter-spacing: -0.01em; margin: 0; }
+.r-controls { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: end; }
+.r-controls label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--ink2); }
+.r-map #m-svg { border: 1px solid var(--border); }
+.r-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--ink2); margin: 0; }
+.r-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.report .detail:empty { display: none; }
+.report .outlook { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 0; }
+.report .ocard { background: var(--surface); padding: 14px 16px; }
+.r-findings { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; max-width: 70ch; }
+.r-findings li { padding-left: 14px; border-left: 2px solid var(--ink); color: var(--ink2); }
+.r-findings b { color: var(--ink); font-weight: 600; }
+.r-sub { font-size: 14px; font-weight: 600; margin: 12px 0 0; }
+details.more { border-top: 1px solid var(--border); }
+details.more:last-of-type { border-bottom: 1px solid var(--border); }
+details.more summary { cursor: pointer; padding: 10px 0; font-size: 14px; color: var(--ink2); list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+details.more summary::-webkit-details-marker { display: none; }
+details.more summary::after { content: "+"; color: var(--muted); font-size: 16px; line-height: 1; }
+details.more[open] summary::after { content: "\2212"; }
+details.more summary:hover { color: var(--ink); }
+details.more .more-body { padding: 4px 0 14px; }
+details.more .filters, details.more .checks { margin-bottom: 8px; }
 </style>
 </head>
 <body class="viz-root">
@@ -144,56 +179,112 @@ td.wrap, th.wrap { white-space: normal; text-align: left; min-width: 230px; vert
     <button role="tab" data-tab="method" aria-selected="false">How to read this</button>
   </nav>
 
-  <section id="tab-map">
-    <div class="filters">
-      <label>Focus on <select id="m-focus"></select></label>
-      <label><span id="m-from-label">From</span> <input type="range" id="m-from" step="1" style="width:170px"></label>
-      <label><span id="m-to-label">To</span> <input type="range" id="m-to" step="1" style="width:170px"></label>
-      <div class="presets" id="m-presets"></div>
-    </div>
-    <div class="checks" id="m-checks">
-      <label><input type="checkbox" data-layer="malaria" checked><i class="sw malaria"></i>Malaria (country shading)</label>
-      <label><input type="checkbox" data-layer="hiv" checked><i class="sw hiv"></i>HIV (circle at country centre)</label>
-      <label><input type="checkbox" data-layer="EBOV" checked><i class="sw ebov"></i>Ebola virus</label>
-      <label><input type="checkbox" data-layer="SUDV" checked><i class="sw sudv"></i>Sudan virus</label>
-      <label><input type="checkbox" data-layer="BDBV" checked><i class="sw bdbv"></i>Bundibugyo virus</label>
-      <label><input type="checkbox" id="m-hot" checked>Hotspots (fade low values)</label>
-      <label><input type="checkbox" id="m-nb" checked>Include neighbouring countries</label>
-    </div>
-    <div class="map-grid">
-      <div class="card">
+  <section id="tab-map" class="report">
+    <header class="r-intro">
+      <p class="r-kicker">Report &middot; Map and outlook</p>
+      <h2 class="r-title">Where malaria, HIV and Ebola disease stand in Africa, and where they are heading</h2>
+      <p class="r-lede">This report reads public WHO, UNAIDS and outbreak data in three steps. The map shows where each disease is today. The outlook gives the forecast for the place you choose, with its uncertainty. The conclusion says what the evidence supports and what it does not.</p>
+      <ol class="r-steps">
+        <li><a href="#r-map"><span>1</span>The map</a></li>
+        <li><a href="#r-outlook"><span>2</span>The outlook</a></li>
+        <li><a href="#r-conclusion"><span>3</span>Conclusion</a></li>
+      </ol>
+    </header>
+
+    <section class="r-sec" id="r-map" aria-labelledby="m-title">
+      <div class="r-head">
+        <p class="r-no">1 &middot; The map</p>
         <h2 id="m-title"></h2>
-        <p class="note" id="m-sub"></p>
-        <div class="map-wrap">
-          <svg id="m-svg" role="img" aria-label="Map of Africa showing malaria, HIV and Ebola-disease outbreaks"></svg>
-          <div class="zoom"><button id="m-zin" aria-label="Zoom in">+</button><button id="m-zout" aria-label="Zoom out">&minus;</button><button id="m-zreset" aria-label="Reset view" title="Reset view">&#8962;</button></div>
-        </div>
-        <p class="note" style="margin-top:8px">Scroll or use the buttons to zoom, drag to move. Hover for values; click an outbreak marker for its sources. Symbol area is proportional to cases. Outbreak positions are approximate (town, district or province centre).</p>
-        <div class="detail" id="m-detail"></div>
+        <p class="note" id="m-sub" hidden></p>
       </div>
-      <div>
-        <div class="card">
-          <h2>Disease outlook, at a glance</h2>
-          <p class="note" id="m-outlook-note"></p>
-          <div class="outlook" id="m-outlook"></div>
-        </div>
+      <div class="r-controls">
+        <label>Focus on <select id="m-focus"></select></label>
+        <div class="presets" id="m-presets"></div>
       </div>
-    </div>
-    <div class="card">
-      <h2 id="m-metrics-title">Metrics</h2>
-      <p class="note" id="m-metrics-note"></p>
-      <div class="scroll"><table id="m-metrics"></table></div>
-    </div>
-    <div class="card">
-      <h2>Ebola-disease outbreaks in this view</h2>
-      <p class="note" id="m-ob-note"></p>
-      <div class="scroll"><table id="m-outbreaks"></table></div>
-    </div>
-    <div class="card">
-      <h2>Bundibugyo 2026: where the confirmed cases are</h2>
-      <p class="note" id="m-bvd-note"></p>
-      <div class="scroll"><table id="m-bvd"></table></div>
-    </div>
+      <div class="map-wrap r-map">
+        <svg id="m-svg" role="img" aria-label="Map of Africa showing malaria, HIV and Ebola-disease outbreaks"></svg>
+        <div class="zoom"><button id="m-zin" aria-label="Zoom in">+</button><button id="m-zout" aria-label="Zoom out">&minus;</button><button id="m-zreset" aria-label="Reset view" title="Reset view">&#8962;</button></div>
+      </div>
+      <p class="r-legend"><span><i class="sw malaria"></i>Malaria incidence (shading)</span><span><i class="sw hiv"></i>New HIV infections (circles)</span><span><i class="sw ebov"></i>Ebola-disease outbreaks</span></p>
+      <div class="detail" id="m-detail"></div>
+      <details class="more">
+        <summary>Adjust years and layers</summary>
+        <div class="more-body">
+          <div class="filters">
+            <label><span id="m-from-label">From</span> <input type="range" id="m-from" step="1" style="width:170px"></label>
+            <label><span id="m-to-label">To</span> <input type="range" id="m-to" step="1" style="width:170px"></label>
+          </div>
+          <div class="checks" id="m-checks">
+            <label><input type="checkbox" data-layer="malaria" checked><i class="sw malaria"></i>Malaria (country shading)</label>
+            <label><input type="checkbox" data-layer="hiv" checked><i class="sw hiv"></i>HIV (circle at country centre)</label>
+            <label><input type="checkbox" data-layer="EBOV" checked><i class="sw ebov"></i>Ebola virus</label>
+            <label><input type="checkbox" data-layer="SUDV" checked><i class="sw sudv"></i>Sudan virus</label>
+            <label><input type="checkbox" data-layer="BDBV" checked><i class="sw bdbv"></i>Bundibugyo virus</label>
+            <label><input type="checkbox" id="m-hot" checked>Hotspots (fade low values)</label>
+            <label><input type="checkbox" id="m-nb" checked>Include neighbouring countries</label>
+          </div>
+        </div>
+      </details>
+      <details class="more">
+        <summary>How to read the map</summary>
+        <div class="more-body">
+          <p class="note">Values are averages over the selected years. Ebola-disease outbreaks use a circle for Ebola virus, a square for Sudan virus and a diamond for Bundibugyo virus, and symbol area is proportional to cases. Outbreak positions are approximate (town, district or province centre).</p>
+          <p class="note">Scroll or use the buttons to zoom, and drag to move. Hover for values, and click an outbreak marker for its sources.</p>
+        </div>
+      </details>
+    </section>
+
+    <section class="r-sec" id="r-outlook" aria-labelledby="r-outlook-h">
+      <div class="r-head">
+        <p class="r-no">2 &middot; The outlook</p>
+        <h2 id="r-outlook-h">What the forecasts say for this view</h2>
+      </div>
+      <div class="outlook" id="m-outlook"></div>
+      <details class="more" id="m-outlook-more-box">
+        <summary id="m-outlook-more-sum">More forecasts for this view</summary>
+        <div class="more-body"><div class="outlook" id="m-outlook-more"></div></div>
+      </details>
+      <details class="more">
+        <summary>How the outlook is decided</summary>
+        <div class="more-body"><p class="note" id="m-outlook-note"></p></div>
+      </details>
+    </section>
+
+    <section class="r-sec" id="r-conclusion" aria-labelledby="r-conclusion-h">
+      <div class="r-head">
+        <p class="r-no">3 &middot; Conclusion</p>
+        <h2 id="r-conclusion-h">What the evidence supports</h2>
+      </div>
+      <ul class="r-findings">
+        <li><b>HIV forecasts beat the baseline.</b> One gradient-boosting model pooled across 147 countries cut forecast error by about 40% against &ldquo;next year equals this year&rdquo;.</li>
+        <li><b>Malaria is flat.</b> No model beat that baseline, because incidence has stalled since 2015. The outlook reports this rather than hiding it.</li>
+        <li><b>Outbreaks need care.</b> At one to four weeks ahead, beating persistence is hard, and the chance of a new outbreak is a historical base rate, not a prediction of where or when.</li>
+      </ul>
+      <p class="note">These are statistical extrapolations for a portfolio project. For public-health decisions, follow WHO, Africa CDC and national ministries of health.</p>
+
+      <h3 class="r-sub">The data behind this view</h3>
+      <details class="more">
+        <summary id="m-metrics-title">Metrics</summary>
+        <div class="more-body">
+          <p class="note" id="m-metrics-note"></p>
+          <div class="scroll"><table id="m-metrics"></table></div>
+        </div>
+      </details>
+      <details class="more">
+        <summary>Ebola-disease outbreaks in this view</summary>
+        <div class="more-body">
+          <p class="note" id="m-ob-note"></p>
+          <div class="scroll"><table id="m-outbreaks"></table></div>
+        </div>
+      </details>
+      <details class="more">
+        <summary>Bundibugyo 2026: where the confirmed cases are</summary>
+        <div class="more-body">
+          <p class="note" id="m-bvd-note"></p>
+          <div class="scroll"><table id="m-bvd"></table></div>
+        </div>
+      </details>
+    </section>
   </section>
 
   <section id="tab-forecast" hidden>
@@ -899,6 +990,23 @@ document.querySelectorAll("nav button").forEach(b => b.addEventListener("click",
 let resizeTimer = null;
 window.addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { if (!$("tab-forecast").hidden) renderForecast(); if (!$("tab-ebola").hidden) renderEbola(); }, 120); });
 if (DATA) { initMap(); initForecast(); initEbola(); initAccuracy(); initMethod(); const h = location.hash.slice(1); showTab(["map", "forecast", "ebola", "accuracy", "method"].includes(h) ? h : "map"); }
+</script>
+<script>
+/* the outlook leads with three forecasts; the rest wait under "More forecasts" */
+renderOutlook = (orig => function () {
+  orig();
+  const host = document.getElementById("m-outlook"), more = document.getElementById("m-outlook-more"), box = document.getElementById("m-outlook-more-box");
+  const rest = [...host.children].slice(3);
+  more.replaceChildren(...rest);
+  box.hidden = rest.length === 0;
+  document.getElementById("m-outlook-more-sum").textContent = `${rest.length} more forecast${rest.length === 1 ? "" : "s"} for this view`;
+})(renderOutlook);
+if (typeof DATA !== "undefined" && DATA) renderOutlook();
+/* report steps: scroll to the section without changing the dashboard's hash */
+document.querySelectorAll(".r-steps a").forEach(a => a.addEventListener("click", e => {
+  const t = document.getElementById(a.getAttribute("href").slice(1));
+  if (t) { e.preventDefault(); t.scrollIntoView({ behavior: "smooth", block: "start" }); }
+}));
 </script>
 </body>
 </html>
